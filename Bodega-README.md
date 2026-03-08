@@ -4,7 +4,7 @@ Welcome to the Bodega project! This is the backend for our store. The cashiers u
 
 ## How to run
 Make sure you have python installed. Then install the requirements:
-`pip install fastapi uvicorn sqlalchemy pydantic`
+`pip install -r requirements.txt`
 
 To start the server, just run:
 `uvicorn main:app --reload`
