@@ -11,3 +11,10 @@ $(VENV): requirements-dev.txt # Creates/updates a venv.
 	python -m venv $(VENV)
 	$(BIN)/pip install --upgrade -r requirements-dev.txt
 	touch $(VENV)
+
+###############################################################################
+# test
+###############################################################################
+.PHONY: sort
+sort: $(VENV) # using isort.
+	$(BIN)/isort main.py

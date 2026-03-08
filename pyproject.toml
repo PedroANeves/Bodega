@@ -1,0 +1,3 @@
+[tool.isort]
+profile = 'black'
+float_to_top = true
