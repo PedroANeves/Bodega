@@ -1,0 +1,33 @@
+# logging
+*.log
+
+# python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# environments
+venv/
+
+# distribution
+build/
+dist/
+*.spec
+
+# testing
+htmlcov/
+.tox/
+coverage
+.coverage
+.coverage.*
+.cache
+coverage.xml
+*.cover
+.pytest_cache/
+.mypy_cache/
+*.db
+
+# temp
+todo
+tmp/
+*.bak
