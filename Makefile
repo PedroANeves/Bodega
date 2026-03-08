@@ -18,3 +18,7 @@ $(VENV): requirements-dev.txt # Creates/updates a venv.
 .PHONY: sort
 sort: $(VENV) # using isort.
 	$(BIN)/isort main.py
+
+.PHONY: format
+format: $(VENV) # using black.
+	$(BIN)/black main.py
