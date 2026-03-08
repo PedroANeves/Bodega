@@ -14,3 +14,8 @@ ignore = [
   'E704', # Multiple statements on one line (def)
   'W503', # Line break before binary operator
 ]
+
+[tool.mypy]
+exclude = 'tests/*.py'
+mypy_path = '$MYPY_CONFIG_FILE_DIR/src'
+ignore_missing_imports = true

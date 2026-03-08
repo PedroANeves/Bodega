@@ -26,3 +26,7 @@ format: $(VENV) # using black.
 .PHONY: lint
 lint: $(VENV) # using flake8.
 	$(BIN)/flake8 main.py
+
+.PHONY: typing
+typing: $(VENV) # using mypy.
+	$(BIN)/mypy main.py
