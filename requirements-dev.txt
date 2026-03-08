@@ -1,3 +1,5 @@
 -r requirements.txt
 black  # formatting
+flake8  # linting
+Flake8-pyproject  # allows flake8 to use pyproject.toml, somehow not default
 isort  # sorting imports

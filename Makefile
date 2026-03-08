@@ -22,3 +22,7 @@ sort: $(VENV) # using isort.
 .PHONY: format
 format: $(VENV) # using black.
 	$(BIN)/black main.py
+
+.PHONY: lint
+lint: $(VENV) # using flake8.
+	$(BIN)/flake8 main.py
