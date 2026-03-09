@@ -30,3 +30,9 @@ lint: $(VENV) # using flake8.
 .PHONY: typing
 typing: $(VENV) # using mypy.
 	$(BIN)/mypy main.py
+###############################################################################
+# run
+###############################################################################
+.PHONY: dev
+dev: # runs dev environment.
+	$(BIN)/uvicorn main:app --reload
