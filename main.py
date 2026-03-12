@@ -1,21 +1,8 @@
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
 
 from src.database import db_session
 from src.models import Item
-
-
-# --- SCHEMAS ---
-class ItemCreate(BaseModel):
-    name: str
-    price: float
-    quantity: int
-
-
-class SellItem(BaseModel):
-    item_id: int
-    quantity: int
-
+from src.schemas import ItemCreate, SellItem
 
 # --- APP ---
 app = FastAPI(title="Bodega API")
