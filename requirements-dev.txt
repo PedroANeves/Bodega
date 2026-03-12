@@ -2,5 +2,8 @@
 black  # formatting
 flake8  # linting
 Flake8-pyproject  # allows flake8 to use pyproject.toml, somehow not default
+httpx  # FastAPI e2e testing using TestClient
 isort  # sorting imports
 mypy  # typechecking
+pytest  # unit testing
+pytest-reverse  # allows reversing test order, nearly as effective as randomization

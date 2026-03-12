@@ -30,6 +30,11 @@ lint: $(VENV) # using flake8.
 .PHONY: typing
 typing: $(VENV) # using mypy.
 	$(BIN)/mypy main.py
+
+.PHONY: e2e
+e2e: $(VENV) # tests using pytest.
+	$(BIN)/pytest e2e/
+
 ###############################################################################
 # run
 ###############################################################################
