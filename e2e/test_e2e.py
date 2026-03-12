@@ -3,7 +3,8 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
 import main
-from main import Base, Item, SessionLocal, app
+from main import Base, Item, app
+from src.database import SessionLocal
 
 
 def test_api():

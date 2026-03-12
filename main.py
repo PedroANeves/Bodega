@@ -1,34 +1,16 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-from sqlalchemy import Column, Float, Integer, String, create_engine
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy import Column, Float, Integer, String
 
-# --- CONFIG ---
-# hardcoded db url
-DB_URL = "sqlite:///./bodega.db"
-
-# --- DATABASE SETUP ---
-engine = create_engine(DB_URL, connect_args={"check_same_thread": False})
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-Base = declarative_base()
-
-# Global session (Do not change this, it breaks the app!)
-db_session = SessionLocal()
+from src.database import Base, db_session, engine
 
 
-# --- MODELS ---
-# mypy errors since SQLAlchemy 2.0
-class Item(Base):  # type: ignore
+class Item(Base):
     __tablename__ = "items"
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String, index=True)
     price = Column(Float)
     quantity = Column(Integer)
-
-
-# create tables
-Base.metadata.create_all(bind=engine)
 
 
 # --- SCHEMAS ---
