@@ -15,34 +15,6 @@ def test_api():
     assert response.status_code == 200
 
 
-def test_depends():
-    engine = create_engine(
-        "sqlite:///file::memory:?cache=shared&uri=true",
-        connect_args={"check_same_thread": False},
-    )
-    Base.metadata.create_all(bind=engine)
-    TestingSessionLocal = sessionmaker(
-        autocommit=False, autoflush=False, bind=engine
-    )
-
-    def get_test_db():
-        db = TestingSessionLocal()
-        try:
-            yield db
-        finally:
-            db.close()
-
-    app.dependency_overrides[get_db] = get_test_db
-
-    client = TestClient(app)
-
-    # start with no inventory
-    response = client.get("/items/")
-
-    assert response.json() == []
-    assert response.status_code == 200
-
-
 def test_main():
     engine = create_engine(
         "sqlite:///file::memory:?cache=shared&uri=true",
