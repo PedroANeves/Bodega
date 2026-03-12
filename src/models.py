@@ -1,18 +1,19 @@
-from sqlalchemy import Column, Float, Integer, String
-from sqlalchemy.orm import declarative_base
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 from src.database import engine
 
-Base = declarative_base()
+
+class Base(DeclarativeBase): ...
+
 
 # create tables
 Base.metadata.create_all(bind=engine)
 
 
-# --- MODELS ---
-class Item(Base):  # type: ignore
+class Item(Base):
     __tablename__ = "items"
-    id = Column(Integer, primary_key=True, index=True)
-    name = Column(String, index=True)
-    price = Column(Float)
-    quantity = Column(Integer)
+
+    id: Mapped[int] = mapped_column(primary_key=True, index=True)
+    name: Mapped[str] = mapped_column(index=True)
+    price: Mapped[float]
+    quantity: Mapped[int]
