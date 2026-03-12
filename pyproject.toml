@@ -22,5 +22,5 @@ ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 pythonpath = 'src'
-addopts = '--cov=. --cov-report=term --cov-report=html --cov-report=xml'
+addopts = '--cov=src/ --cov-report=term --cov-report=html --cov-report=xml'
 python_files = ['tests.py', 'test_*.py', '*_test.py', 'tests/*.py']

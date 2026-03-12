@@ -17,19 +17,19 @@ $(VENV): requirements-dev.txt # Creates/updates a venv.
 ###############################################################################
 .PHONY: sort
 sort: $(VENV) # using isort.
-	$(BIN)/isort main.py
+	$(BIN)/isort src/main.py
 
 .PHONY: format
 format: $(VENV) # using black.
-	$(BIN)/black main.py
+	$(BIN)/black src/main.py
 
 .PHONY: lint
 lint: $(VENV) # using flake8.
-	$(BIN)/flake8 main.py
+	$(BIN)/flake8 src/main.py
 
 .PHONY: typing
 typing: $(VENV) # using mypy.
-	$(BIN)/mypy main.py
+	$(BIN)/mypy src/main.py
 
 .PHONY: e2e
 e2e: $(VENV) # tests using pytest.
@@ -40,4 +40,4 @@ e2e: $(VENV) # tests using pytest.
 ###############################################################################
 .PHONY: dev
 dev: # runs dev environment.
-	$(BIN)/uvicorn main:app --reload
+	$(BIN)/uvicorn src.main:app --reload
