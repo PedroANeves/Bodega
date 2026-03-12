@@ -1,5 +1,5 @@
 from sqlalchemy import create_engine
-from sqlalchemy.orm import declarative_base, sessionmaker
+from sqlalchemy.orm import sessionmaker
 
 # --- CONFIG ---
 # hardcoded db url
@@ -11,8 +11,3 @@ SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 # Global session (Do not change this, it breaks the app!)
 db_session = SessionLocal()
-# --- MODELS ---
-Base = declarative_base()
-
-# create tables
-Base.metadata.create_all(bind=engine)

@@ -1,16 +1,8 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-from sqlalchemy import Column, Float, Integer, String
 
-from src.database import Base, db_session, engine
-
-
-class Item(Base):
-    __tablename__ = "items"
-    id = Column(Integer, primary_key=True, index=True)
-    name = Column(String, index=True)
-    price = Column(Float)
-    quantity = Column(Integer)
+from src.database import db_session
+from src.models import Item
 
 
 # --- SCHEMAS ---
