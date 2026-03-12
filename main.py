@@ -1,6 +1,7 @@
 from fastapi import Depends, FastAPI, HTTPException
 from sqlalchemy.orm import Session
 
+from src import crud
 from src.database import engine, get_db
 from src.models import Base, Item
 from src.schemas import ItemCreate, SellItem
@@ -33,8 +34,7 @@ def create_item(item: ItemCreate, db: Session = Depends(get_db)):
 
 @app.get("/items/")
 def get_items(db: Session = Depends(get_db)):
-    # get all items
-    items = db.query(Item).all()
+    items = crud.get_all_items(db)
     return items
 
 
