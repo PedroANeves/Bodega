@@ -1,7 +1,6 @@
 from pydantic import BaseModel
 
 
-# --- SCHEMAS ---
 class ItemCreate(BaseModel):
     name: str
     price: float

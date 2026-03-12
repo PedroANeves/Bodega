@@ -4,10 +4,8 @@ from src.database import engine
 from src.models import Base
 from src.routers import items
 
-# create tables
 Base.metadata.create_all(bind=engine)
 
-# --- APP ---
 app = FastAPI(title="Bodega API")
 
 

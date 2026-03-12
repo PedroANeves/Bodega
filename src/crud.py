@@ -11,7 +11,6 @@ def get_all_items(db: Session) -> list[Item]:
 
 
 def create_item(item: ItemCreate, db: Session) -> Item:
-    # check if item exists
     existing_item = db.query(Item).filter(Item.name == item.name).first()
     if existing_item:
         raise errors.ItemAlreadyExistsError
