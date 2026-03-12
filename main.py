@@ -1,6 +1,7 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
+from sqlalchemy.orm import Session
 
-from src.database import db_session, engine
+from src.database import engine, get_db
 from src.models import Base, Item
 from src.schemas import ItemCreate, SellItem
 
@@ -17,31 +18,29 @@ def read_root():
 
 
 @app.post("/items/")
-def create_item(item: ItemCreate):
+def create_item(item: ItemCreate, db: Session = Depends(get_db)):
     # check if item exists
-    existing_item = (
-        db_session.query(Item).filter(Item.name == item.name).first()
-    )
+    existing_item = db.query(Item).filter(Item.name == item.name).first()
     if existing_item:
         raise HTTPException(status_code=400, detail="Item already exists")
 
     new_item = Item(name=item.name, price=item.price, quantity=item.quantity)
-    db_session.add(new_item)
-    db_session.commit()
-    db_session.refresh(new_item)
+    db.add(new_item)
+    db.commit()
+    db.refresh(new_item)
     return new_item
 
 
 @app.get("/items/")
-def get_items():
+def get_items(db: Session = Depends(get_db)):
     # get all items
-    items = db_session.query(Item).all()
+    items = db.query(Item).all()
     return items
 
 
 @app.post("/sell/")
-def sell_item(sell_info: SellItem):
-    item = db_session.query(Item).filter(Item.id == sell_info.item_id).first()
+def sell_item(sell_info: SellItem, db: Session = Depends(get_db)):
+    item = db.query(Item).filter(Item.id == sell_info.item_id).first()
 
     if not item:
         raise HTTPException(status_code=404, detail="Item not found")
@@ -52,7 +51,7 @@ def sell_item(sell_info: SellItem):
 
     # mypy errors since SQLAlchemy 2.0
     item.quantity -= sell_info.quantity  # type: ignore
-    db_session.commit()
+    db.commit()
 
     return {
         "message": f"Sold {sell_info.quantity} of {item.name}",

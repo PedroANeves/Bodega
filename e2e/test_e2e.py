@@ -4,7 +4,7 @@ from sqlalchemy.orm import sessionmaker
 
 import main
 from main import app
-from src.database import SessionLocal
+from src.database import get_db
 from src.models import Base, Item
 
 
@@ -13,6 +13,34 @@ def test_api():
     response = client.get("/")
 
     assert response.json() == {"message": "Welcome to Bodega API"}
+    assert response.status_code == 200
+
+
+def test_depends():
+    engine = create_engine(
+        "sqlite:///file::memory:?cache=shared&uri=true",
+        connect_args={"check_same_thread": False},
+    )
+    Base.metadata.create_all(bind=engine)
+    TestingSessionLocal = sessionmaker(
+        autocommit=False, autoflush=False, bind=engine
+    )
+
+    def get_test_db():
+        db = TestingSessionLocal()
+        try:
+            yield db
+        finally:
+            db.close()
+
+    app.dependency_overrides[get_db] = get_test_db
+
+    client = TestClient(app)
+
+    # start with no inventory
+    response = client.get("/items/")
+
+    assert response.json() == []
     assert response.status_code == 200
 
 
@@ -29,6 +57,15 @@ def test_main():
 
     old_session = main.db_session
     main.db_session = test_db_session
+
+    def get_test_db():
+        db = TestingSessionLocal()
+        try:
+            yield db
+        finally:
+            db.close()
+
+    app.dependency_overrides[get_db] = get_test_db
 
     try:
         client = TestClient(app)
