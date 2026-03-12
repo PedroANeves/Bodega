@@ -18,3 +18,22 @@ def create_item(item, db):
     db.commit()
     db.refresh(new_item)
     return new_item
+
+
+def sell_item(sell_info, db):
+    item = db.query(Item).filter(Item.id == sell_info.item_id).first()
+
+    if not item:
+        raise errors.ItemNotFoundError
+
+    if item.quantity < sell_info.quantity:
+        raise errors.NotEnoughStockError
+
+    # mypy errors since SQLAlchemy 2.0
+    item.quantity -= sell_info.quantity  # type: ignore
+    db.commit()
+
+    return {
+        "message": f"Sold {sell_info.quantity} of {item.name}",
+        "remaining_stock": item.quantity,
+    }

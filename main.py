@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 
 from src import crud, errors
 from src.database import engine, get_db
-from src.models import Base, Item
+from src.models import Base
 from src.schemas import ItemCreate, SellItem
 
 # create tables
@@ -37,20 +37,10 @@ def get_items(db: Session = Depends(get_db)):
 
 @app.post("/sell/")
 def sell_item(sell_info: SellItem, db: Session = Depends(get_db)):
-    item = db.query(Item).filter(Item.id == sell_info.item_id).first()
-
-    if not item:
-        raise HTTPException(status_code=404, detail="Item not found")
-
-    if item.quantity < sell_info.quantity:
-        # return error dict instead of raising exception
+    try:
+        info = crud.sell_item(sell_info, db)
+    except errors.ItemNotFoundError as e:
+        raise HTTPException(status_code=404, detail="Item not found") from e
+    except errors.NotEnoughStockError:
         return {"error": "Not enough stock!"}
-
-    # mypy errors since SQLAlchemy 2.0
-    item.quantity -= sell_info.quantity  # type: ignore
-    db.commit()
-
-    return {
-        "message": f"Sold {sell_info.quantity} of {item.name}",
-        "remaining_stock": item.quantity,
-    }
+    return info
