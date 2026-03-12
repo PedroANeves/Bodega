@@ -1,8 +1,11 @@
 from fastapi import FastAPI, HTTPException
 
-from src.database import db_session
-from src.models import Item
+from src.database import db_session, engine
+from src.models import Base, Item
 from src.schemas import ItemCreate, SellItem
+
+# create tables
+Base.metadata.create_all(bind=engine)
 
 # --- APP ---
 app = FastAPI(title="Bodega API")

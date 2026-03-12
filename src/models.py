@@ -1,13 +1,7 @@
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
-from src.database import engine
-
 
 class Base(DeclarativeBase): ...
-
-
-# create tables
-Base.metadata.create_all(bind=engine)
 
 
 class Item(Base):
