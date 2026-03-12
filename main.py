@@ -1,7 +1,7 @@
 from fastapi import Depends, FastAPI, HTTPException
 from sqlalchemy.orm import Session
 
-from src import crud
+from src import crud, errors
 from src.database import engine, get_db
 from src.models import Base, Item
 from src.schemas import ItemCreate, SellItem
@@ -20,15 +20,12 @@ def read_root():
 
 @app.post("/items/")
 def create_item(item: ItemCreate, db: Session = Depends(get_db)):
-    # check if item exists
-    existing_item = db.query(Item).filter(Item.name == item.name).first()
-    if existing_item:
-        raise HTTPException(status_code=400, detail="Item already exists")
-
-    new_item = Item(name=item.name, price=item.price, quantity=item.quantity)
-    db.add(new_item)
-    db.commit()
-    db.refresh(new_item)
+    try:
+        new_item = crud.create_item(item, db)
+    except errors.ItemAlreadyExistsError as e:
+        raise HTTPException(
+            status_code=400, detail="Item already exists"
+        ) from e
     return new_item
 
 
