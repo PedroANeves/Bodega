@@ -1,3 +1,4 @@
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from src import errors
@@ -31,9 +32,7 @@ def sell_item(sell_info: SellItem, db: Session) -> dict[str, str | int]:
     if item.quantity < sell_info.quantity:
         raise errors.NotEnoughStockError
 
-    # mypy errors since SQLAlchemy 2.0
-    item.quantity -= sell_info.quantity  # type: ignore
-    db.commit()
+    item.quantity -= sell_info.quantity
 
     sale = Sale(
         item_id=item.id,
@@ -52,15 +51,18 @@ def sell_item(sell_info: SellItem, db: Session) -> dict[str, str | int]:
 
 
 def get_sales_report(db: Session) -> Report:
-    revenue_before_discounts = sum(s.price * s.quantity for s in db.query(Sale))
+    revenue = db.query(func.sum(Sale.price * Sale.quantity)).scalar() or 0.0
 
-    discounts = sum(
-        s.price * s.quantity * (s.discount_percentage / 100)
-        for s in db.query(Sale)
+    discounts = (
+        db.query(
+            func.sum(
+                Sale.price * Sale.quantity * (Sale.discount_percentage / 100)
+            )
+        ).scalar()
+        or 0.0
     )
-    rounded_discounts = round(discounts, 2)
 
     return Report(
-        total_revenue=revenue_before_discounts,
-        total_discounts_given=rounded_discounts,
+        total_revenue=round(revenue, 2),
+        total_discounts_given=round(discounts, 2),
     )
