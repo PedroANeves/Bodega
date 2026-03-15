@@ -15,6 +15,10 @@ $(VENV): requirements.txt requirements-dev.txt # Creates/updates a venv.
 ###############################################################################
 # test
 ###############################################################################
+.PHONY: test
+test: sort format lint typing unit e2e # Runs full tests suites.
+	$(BIN)/pytest --reverse tests/
+
 .PHONY: sort
 sort: $(VENV) # using isort.
 	$(BIN)/isort src/ alembic/
@@ -30,6 +34,10 @@ lint: $(VENV) # using flake8.
 .PHONY: typing
 typing: $(VENV) # using mypy.
 	$(BIN)/mypy src/ alembic/
+
+.PHONY: unit
+unit: $(VENV) # tests using pytest.
+	$(BIN)/pytest tests/
 
 .PHONY: e2e
 e2e: $(VENV) # tests using pytest.
