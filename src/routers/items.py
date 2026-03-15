@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from src import crud, errors
-from src.database import get_db
+from src.dependencies import get_db
 from src.schemas import ItemCreate, SellItem
 
 router = APIRouter(tags=["Inventory"])

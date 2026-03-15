@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from src import crud
-from src.database import get_db
+from src.dependencies import get_db
 
 router = APIRouter(tags=["Reports"])
 
