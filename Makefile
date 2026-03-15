@@ -7,7 +7,7 @@ BIN=$(VENV)/bin
 help: # Show this help.
 	@egrep -h '\s#\s' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?# "}; {printf "\033[36m%-20s\033[0m %s\n", $$1, $$2}'
 
-$(VENV): requirements-dev.txt # Creates/updates a venv.
+$(VENV): requirements.txt requirements-dev.txt # Creates/updates a venv.
 	python -m venv $(VENV)
 	$(BIN)/pip install --upgrade -r requirements-dev.txt
 	touch $(VENV)
@@ -17,23 +17,23 @@ $(VENV): requirements-dev.txt # Creates/updates a venv.
 ###############################################################################
 .PHONY: sort
 sort: $(VENV) # using isort.
-	$(BIN)/isort src/main.py
+	$(BIN)/isort src/ alembic/
 
 .PHONY: format
 format: $(VENV) # using black.
-	$(BIN)/black src/main.py
+	$(BIN)/black src/ alembic/
 
 .PHONY: lint
 lint: $(VENV) # using flake8.
-	$(BIN)/flake8 src/main.py
+	$(BIN)/flake8 src/ alembic/
 
 .PHONY: typing
 typing: $(VENV) # using mypy.
-	$(BIN)/mypy src/main.py
+	$(BIN)/mypy src/ alembic/
 
 .PHONY: e2e
 e2e: $(VENV) # tests using pytest.
-	$(BIN)/pytest e2e/
+	$(BIN)/pytest -vv e2e/
 
 ###############################################################################
 # run
