@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class ItemCreate(BaseModel):
@@ -10,3 +10,9 @@ class ItemCreate(BaseModel):
 class SellItem(BaseModel):
     item_id: int
     quantity: int
+    discount_percentage: int = Field(default=0, ge=0, le=100)
+
+
+class Report(BaseModel):
+    total_revenue: float
+    total_discounts_given: float
