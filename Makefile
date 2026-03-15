@@ -38,6 +38,11 @@ e2e: $(VENV) # tests using pytest.
 ###############################################################################
 # run
 ###############################################################################
+.PHONY: migrate
+migrate: # generates a new migration. Usage: make migrate m="add category column"
+	$(BIN)/alembic revision --autogenerate -m "$(m)"
+
 .PHONY: dev
 dev: # runs dev environment.
+	$(BIN)/alembic upgrade head
 	$(BIN)/uvicorn src.main:app --reload

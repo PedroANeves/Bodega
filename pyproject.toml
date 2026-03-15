@@ -24,3 +24,18 @@ ignore_missing_imports = true
 pythonpath = 'src'
 addopts = '--cov=src/ --cov-report=term --cov-report=html --cov-report=xml'
 python_files = ['tests.py', 'test_*.py', '*_test.py', 'tests/*.py']
+
+[tool.alembic]
+script_location = "%(here)s/alembic"
+file_template = "%%(year)d_%%(month).2d_%%(day).2d_%%(hour).2d_%%(minute).2d_%%(second).2d_%%(rev)s_%%(slug)s"
+prepend_sys_path = [
+    "."
+]
+timezone = "UTC"
+
+[[tool.alembic.post_write_hooks]]
+name = "black"
+type = "console_scripts"
+entrypoint = "black"
+options = "-l 79 REVISION_SCRIPT_FILENAME"
+
