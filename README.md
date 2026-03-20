@@ -26,10 +26,19 @@ Local development requirements:
  - sqlalchemy
  - pydantic
 
+Current branches:
+- `master`: start here.
+- `final`: a finished implementation example.
+- `ref/1-dev-tools`: establishing a e2e test safety net.
+- `ref/2-inject-database`: code refactor without breaking tests.
+- `feature/3-sale-discount`: implementing the new feature.
+- `ref/4-cleanup`: general code cleanup.
+
 1. Clone the repo.
 ```bash
-git clone <repo>/bodega.git
+git clone https://github.com/PedroANeves/Bodega.git
 cd bodega
+git switch master
 ```
 
 2. Read the markdowns.
